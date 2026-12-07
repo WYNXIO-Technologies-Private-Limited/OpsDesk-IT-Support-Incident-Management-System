@@ -1,6 +1,7 @@
 # OpsDesk-IT-Support-Incident-Management-System.
 
-<img width="1536" height="1024" alt="OpsDesk Helpdesk Dashboard Suite" src="https://github.com/user-attachments/assets/65577e03-8b7a-4138-afa8-c6f7881c5bff" />
+<img width="1536" height="1024" alt="OpsDesk Support Dashboard Montage" src="https://github.com/user-attachments/assets/1cb3e26e-88a2-43da-a800-23fd5934901c" />
+
 
 # OpsDesk — IT Support & Incident Management System
 
