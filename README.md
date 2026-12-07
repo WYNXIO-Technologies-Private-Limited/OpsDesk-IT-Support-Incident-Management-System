@@ -96,16 +96,18 @@ OpsDesk/
 
 ## Development Workflow
 
-1. Select an assigned task from GitHub Projects.
-2. Create or update the corresponding GitHub Issue.
-3. Create a feature branch from the latest main branch.
-4. Implement the assigned feature and test it locally.
-5. Commit changes using meaningful commit messages.
-6. Push the feature branch to GitHub.
-7. Open a Pull Request against main and link the Issue.
-8. Request review and address feedback.
-9. The authorized project maintainer reviews and merges the PR.
-10. Update the linked Issue and project board.
+## Development Workflow
+
+1. Clone the shared GitHub repository.
+2. Pull the latest changes before starting work.
+3. Select an assigned task from GitHub Projects.
+4. Create a feature branch from the latest main branch.
+5. Implement the assigned feature and test it locally.
+6. Commit changes using meaningful commit messages.
+7. Push your feature branch to GitHub.
+8. Coordinate with the team before integrating changes.
+9. Merge approved changes into the main branch according to the team workflow.
+10. Pull the latest changes before starting the next task.
 
 Direct changes to the main branch are not part of the normal development workflow.
 
