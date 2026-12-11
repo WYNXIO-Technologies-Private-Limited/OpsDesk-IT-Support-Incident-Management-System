@@ -45,15 +45,16 @@ body {
 /* =================================
    MAIN PAGE
 ================================= */
-
 .signup-page {
   position: relative;
   width: 100%;
   min-height: 100vh;
-  height: 100vh;
+  min-height: 100svh;
+  height: auto;
   margin: 0;
   padding: 0;
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: auto;
   background: #f0efff;
   font-family: "Inter", sans-serif;
 }
@@ -63,36 +64,15 @@ body {
   isolation: isolate;
 
   width: 100%;
-  height: 100%;
   min-height: 100vh;
-
-  margin: 0;
-  padding: 0;
+  min-height: 100svh;
+  height: auto;
 
   display: grid;
   grid-template-columns: 1.08fr 0.92fr;
 
-  overflow: hidden;
-
-  border: none;
-  outline: none;
-  border-radius: 0;
-  box-shadow: none;
-
-  background:
-    radial-gradient(
-      ellipse at 96% 2%,
-      rgba(177, 117, 255, 0.55),
-      transparent 32%
-    ),
-    linear-gradient(
-      125deg,
-      #f0efff 0%,
-      #edf3ff 55%,
-      #f5efff 100%
-    );
+  overflow: visible;
 }
-
 /* =================================
    LEFT INTRO SECTION
 ================================= */
@@ -310,26 +290,20 @@ body {
   align-items: center;
   justify-content: center;
 
-  padding: 35px 48px;
+  padding: 25px 40px;
 }
 
-.signup-card {
-  position: relative;
-  z-index: 5;
 
+.signup-card {
   width: 100%;
   max-width: 500px;
 
-  padding: 40px 42px;
+  padding: 30px 36px;
 
-  border: 1px solid rgba(255, 255, 255, 0.8);
   border-radius: 22px;
-
   background: rgba(255, 255, 255, 0.96);
 
   box-shadow: 0 15px 40px rgba(55, 48, 110, 0.09);
-
-  backdrop-filter: blur(12px);
 }
 
 .signup-card h2 {
