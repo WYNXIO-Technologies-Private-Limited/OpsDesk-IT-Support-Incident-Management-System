@@ -4,12 +4,16 @@ const cors = require('cors');
 require('dotenv').config();
 
 const connectDB = require('./config/db');
+const authRoutes = require('./routes/authRoutes');
 
 const app = express();
 
 // Middleware
 app.use(cors());
 app.use(express.json());
+
+// Authentication Routes
+app.use('/api/auth', authRoutes);
 
 // Health Check API
 app.get('/', (req, res) => {
