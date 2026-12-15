@@ -1,283 +1,382 @@
 
 import { useState } from "react";
-import {
-  Headphones,
-  UserRound,
-  Mail,
-  LockKeyhole,
-  Eye,
-  EyeOff,
-  CheckCircle2,
-} from "lucide-react";
+import { Link, useNavigate } from "react-router-dom";
+
+import { registerUser } from "../../services/authService";
 
 import "./signup.css";
 
 function Signup() {
-  const [showPassword, setShowPassword] = useState(false);
-  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+  const navigate = useNavigate();
 
   const [formData, setFormData] = useState({
-    fullName: "",
+    name: "",
     email: "",
     password: "",
     confirmPassword: "",
   });
 
-  const [error, setError] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirm, setShowConfirm] = useState(false);
+
+  const [errors, setErrors] = useState({});
   const [message, setMessage] = useState("");
+  const [loading, setLoading] = useState(false);
 
-  const handleChange = (event) => {
-    const { name, value } = event.target;
+  // HANDLE INPUT
 
-    setFormData((previous) => ({
-      ...previous,
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+
+    setFormData((prev) => ({
+      ...prev,
       [name]: value,
     }));
 
-    setError("");
+    setErrors((prev) => ({
+      ...prev,
+      [name]: "",
+    }));
+
     setMessage("");
   };
 
-  const handleSubmit = (event) => {
-    event.preventDefault();
+  // FORM VALIDATION
 
-    if (formData.password !== formData.confirmPassword) {
-      setError("Passwords do not match.");
-      return;
+  const validateForm = () => {
+    const newErrors = {};
+
+    if (!formData.name.trim()) {
+      newErrors.name = "Name is required";
+    } else if (formData.name.trim().length < 2) {
+      newErrors.name = "Enter a valid name";
     }
 
-    setError("");
-    setMessage(
-      "Form validation successful. Registration API integration is pending."
-    );
+    if (!formData.email.trim()) {
+      newErrors.email = "Email is required";
+    } else if (
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)
+    ) {
+      newErrors.email = "Enter a valid email";
+    }
+
+    if (!formData.password) {
+      newErrors.password = "Password is required";
+    } else if (
+      formData.password.length < 8 ||
+      formData.password.length > 72
+    ) {
+      newErrors.password =
+        "Password must contain 8–72 characters";
+    }
+
+    if (!formData.confirmPassword) {
+      newErrors.confirmPassword =
+        "Confirm password is required";
+    } else if (
+      formData.password !== formData.confirmPassword
+    ) {
+      newErrors.confirmPassword =
+        "Passwords do not match";
+    }
+
+    setErrors(newErrors);
+
+    return Object.keys(newErrors).length === 0;
+  };
+
+  // SUBMIT FORM
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    setMessage("");
+
+    if (!validateForm()) return;
+
+    try {
+      setLoading(true);
+
+      const response = await registerUser({
+        name: formData.name.trim(),
+        email: formData.email.trim(),
+        password: formData.password,
+      });
+
+      setMessage(response.message);
+
+      setFormData({
+        name: "",
+        email: "",
+        password: "",
+        confirmPassword: "",
+      });
+
+      setTimeout(() => {
+        navigate("/login");
+      }, 1200);
+
+    } catch (error) {
+      setMessage(
+        error.response?.data?.message ||
+        "Registration failed. Please try again."
+      );
+
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
-    <main className="signup-page">
-      <section className="signup-layout">
+    <div className="signup-page">
+
+      <div className="signup-container">
 
         {/* LEFT SECTION */}
-        <section className="signup-intro">
-          <div className="signup-brand">
-            <Headphones className="brand-icon" size={42} />
+
+        <section className="signup-left">
+
+          <div className="brand">
+            <div className="brand-icon">♧</div>
 
             <div>
-              <h2>
-                Ops<span>Desk</span>
-              </h2>
-              <p>IT Support Platform</p>
+              <h2>OpsDesk</h2>
+              <span>IT Support Platform</span>
             </div>
           </div>
 
-          <div className="signup-intro-content">
+          <div className="intro-content">
+
             <h1>
               Create Your
               <br />
               OpsDesk Account
             </h1>
 
-            <p className="intro-description">
+            <p>
               Join OpsDesk and start managing
-              <br />
               support tickets effortlessly.
             </p>
 
-            <div className="signup-features">
-              <div>
-                <span className="feature-check">
-                  <CheckCircle2 size={17} />
-                </span>
-                <span>Report and manage tickets</span>
+            <div className="features">
+
+              <div className="feature">
+                <span className="check">✓</span>
+                Report and manage tickets
               </div>
 
-              <div>
-                <span className="feature-check">
-                  <CheckCircle2 size={17} />
-                </span>
-                <span>Track real-time progress</span>
+              <div className="feature">
+                <span className="check">✓</span>
+                Track real-time progress
               </div>
 
-              <div>
-                <span className="feature-check">
-                  <CheckCircle2 size={17} />
-                </span>
-                <span>Get faster support &amp; resolution</span>
+              <div className="feature">
+                <span className="check">✓</span>
+                Get faster support and resolution
               </div>
+
             </div>
+
           </div>
+
+          <div className="illustration">
+            <div className="floating-chat">☰</div>
+            <div className="floating-check">✓</div>
+
+            <div className="laptop">
+              <div className="laptop-screen">
+                <span>☏</span>
+              </div>
+              <div className="laptop-base"></div>
+            </div>
+
+            <div className="plant">🌿</div>
+            <div className="coffee">☕</div>
+          </div>
+
+          <div className="page-label">
+            2. Signup Page
+          </div>
+
         </section>
 
-        {/* ILLUSTRATION - NOW A CHILD OF SIGNUP LAYOUT */}
-        <div className="signup-illustration">
-          <img
-            src="/support-illustration.png"
-            alt="Customer support illustration"
-          />
-        </div>
-
         {/* RIGHT SECTION */}
-        <section className="signup-form-section">
-          <div className="signup-card">
+
+        <section className="signup-right">
+
+          <div className="form-card">
+
             <h2>Create Account</h2>
 
-            <form onSubmit={handleSubmit}>
-              {/* FULL NAME */}
-              <div className="signup-field">
-                <label htmlFor="fullName">Full Name</label>
+            {message && (
+              <div
+                className={
+                  message === "Registration successful"
+                    ? "success-message"
+                    : "error-message"
+                }
+                role="alert"
+              >
+                {message}
+              </div>
+            )}
 
-                <div className="signup-field-row">
-                  <div className="signup-icon-box">
-                    <UserRound />
-                  </div>
+            <form onSubmit={handleSubmit} noValidate>
 
-                  <div className="signup-input-wrapper">
-                    <input
-                      id="fullName"
-                      type="text"
-                      name="fullName"
-                      placeholder="John Doe"
-                      value={formData.fullName}
-                      onChange={handleChange}
-                      autoComplete="name"
-                      required
-                    />
-                  </div>
+              {/* NAME */}
+
+              <div className="form-group">
+
+                <label>Full Name</label>
+
+                <div className="input-wrapper">
+                  <span className="input-icon">♙</span>
+
+                  <input
+                    type="text"
+                    name="name"
+                    placeholder="John Doe"
+                    value={formData.name}
+                    onChange={handleChange}
+                    autoComplete="name"
+                  />
                 </div>
+
+                {errors.name && (
+                  <small className="field-error">
+                    {errors.name}
+                  </small>
+                )}
+
               </div>
 
               {/* EMAIL */}
-              <div className="signup-field">
-                <label htmlFor="email">Email Address</label>
 
-                <div className="signup-field-row">
-                  <div className="signup-icon-box">
-                    <Mail />
-                  </div>
+              <div className="form-group">
 
-                  <div className="signup-input-wrapper">
-                    <input
-                      id="email"
-                      type="email"
-                      name="email"
-                      placeholder="john@example.com"
-                      value={formData.email}
-                      onChange={handleChange}
-                      autoComplete="email"
-                      required
-                    />
-                  </div>
+                <label>Email Address</label>
+
+                <div className="input-wrapper">
+                  <span className="input-icon">✉</span>
+
+                  <input
+                    type="email"
+                    name="email"
+                    placeholder="john@example.com"
+                    value={formData.email}
+                    onChange={handleChange}
+                    autoComplete="email"
+                  />
                 </div>
+
+                {errors.email && (
+                  <small className="field-error">
+                    {errors.email}
+                  </small>
+                )}
+
               </div>
 
               {/* PASSWORD */}
-              <div className="signup-field">
-                <label htmlFor="password">Password</label>
 
-                <div className="signup-field-row">
-                  <div className="signup-icon-box">
-                    <LockKeyhole />
-                  </div>
+              <div className="form-group">
 
-                  <div className="signup-input-wrapper">
-                    <input
-                      id="password"
-                      type={showPassword ? "text" : "password"}
-                      name="password"
-                      placeholder="Enter your password"
-                      value={formData.password}
-                      onChange={handleChange}
-                      autoComplete="new-password"
-                      required
-                    />
+                <label>Password</label>
 
-                    <button
-                      type="button"
-                      className="password-toggle"
-                      onClick={() =>
-                        setShowPassword((previous) => !previous)
-                      }
-                      aria-label={
-                        showPassword ? "Hide password" : "Show password"
-                      }
-                    >
-                      {showPassword ? <EyeOff /> : <Eye />}
-                    </button>
-                  </div>
+                <div className="input-wrapper">
+                  <span className="input-icon">♙</span>
+
+                  <input
+                    type={showPassword ? "text" : "password"}
+                    name="password"
+                    placeholder="Enter password"
+                    value={formData.password}
+                    onChange={handleChange}
+                    autoComplete="new-password"
+                  />
+
+                  <button
+                    type="button"
+                    className="eye-button"
+                    onClick={() =>
+                      setShowPassword(!showPassword)
+                    }
+                    aria-label="Toggle password visibility"
+                  >
+                    {showPassword ? "Hide" : "Show"}
+                  </button>
                 </div>
+
+                {errors.password && (
+                  <small className="field-error">
+                    {errors.password}
+                  </small>
+                )}
+
               </div>
 
               {/* CONFIRM PASSWORD */}
-              <div className="signup-field">
-                <label htmlFor="confirmPassword">
-                  Confirm Password
-                </label>
 
-                <div className="signup-field-row">
-                  <div className="signup-icon-box">
-                    <LockKeyhole />
-                  </div>
+              <div className="form-group">
 
-                  <div className="signup-input-wrapper">
-                    <input
-                      id="confirmPassword"
-                      type={
-                        showConfirmPassword ? "text" : "password"
-                      }
-                      name="confirmPassword"
-                      placeholder="Confirm your password"
-                      value={formData.confirmPassword}
-                      onChange={handleChange}
-                      autoComplete="new-password"
-                      required
-                    />
+                <label>Confirm Password</label>
 
-                    <button
-                      type="button"
-                      className="password-toggle"
-                      onClick={() =>
-                        setShowConfirmPassword((previous) => !previous)
-                      }
-                      aria-label={
-                        showConfirmPassword
-                          ? "Hide confirm password"
-                          : "Show confirm password"
-                      }
-                    >
-                      {showConfirmPassword ? <EyeOff /> : <Eye />}
-                    </button>
-                  </div>
+                <div className="input-wrapper">
+                  <span className="input-icon">♙</span>
+
+                  <input
+                    type={
+                      showConfirm ? "text" : "password"
+                    }
+                    name="confirmPassword"
+                    placeholder="Confirm password"
+                    value={formData.confirmPassword}
+                    onChange={handleChange}
+                    autoComplete="new-password"
+                  />
+
+                  <button
+                    type="button"
+                    className="eye-button"
+                    onClick={() =>
+                      setShowConfirm(!showConfirm)
+                    }
+                    aria-label="Toggle confirm password visibility"
+                  >
+                    {showConfirm ? "Hide" : "Show"}
+                  </button>
                 </div>
+
+                {errors.confirmPassword && (
+                  <small className="field-error">
+                    {errors.confirmPassword}
+                  </small>
+                )}
+
               </div>
 
-              {/* FEEDBACK */}
-              {error && (
-                <p className="signup-error" role="alert">
-                  {error}
-                </p>
-              )}
-
-              {message && (
-                <p className="signup-success" role="status">
-                  {message}
-                </p>
-              )}
-
-              {/* SIGNUP BUTTON */}
-              <button type="submit" className="signup-submit">
-                <UserRound size={19} />
-                Sign Up
+              <button
+                type="submit"
+                className="signup-button"
+                disabled={loading}
+              >
+                {loading ? "Creating Account..." : "Sign Up"}
               </button>
+
             </form>
 
-            <p className="signup-login-link">
-              Already have an account?{" "}
-              <a href="/login">Login</a>
-            </p>
+            <div className="login-text">
+              Already have an account?
+              <Link to="/login"> Login</Link>
+            </div>
+
           </div>
+
         </section>
 
-      </section>
-    </main>
+      </div>
+
+    </div>
   );
 }
 
