@@ -11,11 +11,39 @@ import Login from "./components/login/login";
 import ProtectedRoute from "./components/ProtectedRoute";
 
 function Dashboard() {
-  return <h1>OpsDesk User Dashboard</h1>;
+  return (
+    <div style={{ padding: "40px" }}>
+      <h1>Welcome to OpsDesk User Dashboard 👋</h1>
+
+      <p>Manage and track your support tickets.</p>
+
+      <div>
+        <h3>My Tickets: 0</h3>
+        <h3>Open: 0</h3>
+        <h3>In Progress: 0</h3>
+        <h3>Resolved: 0</h3>
+      </div>
+
+      <button>Create New Ticket</button>
+    </div>
+  );
 }
 
 function AdminDashboard() {
-  return <h1>OpsDesk Admin Dashboard</h1>;
+  return (
+    <div style={{ padding: "40px" }}>
+      <h1>Welcome to OpsDesk Admin Dashboard 👋</h1>
+
+      <p>Manage support tickets and monitor users.</p>
+
+      <div>
+        <h3>Total Tickets: 0</h3>
+        <h3>Open Tickets: 0</h3>
+        <h3>In Progress: 0</h3>
+        <h3>Resolved: 0</h3>
+      </div>
+    </div>
+  );
 }
 
 function App() {
