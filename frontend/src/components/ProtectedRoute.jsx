@@ -1,5 +1,5 @@
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, cloneElement } from "react";
 import { Navigate } from "react-router-dom";
 
 import { getCurrentUser } from "../services/authService";
@@ -37,7 +37,11 @@ function ProtectedRoute({ children, allowedRoles }) {
   }, []);
 
   if (loading) {
-    return <p>Checking authentication...</p>;
+    return (
+      <div className="loading-screen">
+        Checking authentication...
+      </div>
+    );
   }
 
   if (!user) {
@@ -48,10 +52,16 @@ function ProtectedRoute({ children, allowedRoles }) {
     allowedRoles &&
     !allowedRoles.includes(user.role)
   ) {
-    return <Navigate to="/dashboard" replace />;
+    const destination =
+      user.role === "admin"
+        ? "/admin/dashboard"
+        : "/dashboard";
+
+    return <Navigate to={destination} replace />;
   }
 
-  return children;
+  // PASS AUTHENTICATED USER TO CHILD COMPONENT
+  return cloneElement(children, { user });
 }
 
 export default ProtectedRoute;
