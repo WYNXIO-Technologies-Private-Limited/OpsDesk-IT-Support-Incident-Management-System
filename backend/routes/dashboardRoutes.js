@@ -1,19 +1,29 @@
 
 const express = require("express");
-
 const router = express.Router();
 
 const authMiddleware = require("../middleware/authMiddleware");
+const authorizeRoles = require("../middleware/roleMiddleware");
 
 const {
-  getUserSummary,
-} = require("../controllers/ticketController");
+  getUserDashboard,
+  getAdminDashboard,
+} = require("../controllers/dashboardController");
 
-// GET /api/dashboard/user-summary
+router.use(authMiddleware);
+
+// User dashboard
 router.get(
-  "/user-summary",
-  authMiddleware,
-  getUserSummary
+  "/user",
+  authorizeRoles("user"),
+  getUserDashboard
+);
+
+// Admin dashboard
+router.get(
+  "/admin",
+  authorizeRoles("admin"),
+  getAdminDashboard
 );
 
 module.exports = router;

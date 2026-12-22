@@ -12,56 +12,34 @@ import Login from "./components/login/login";
 import ProtectedRoute from "./components/ProtectedRoute";
 import MyTickets from "./components/tickets/MyTickets";
 
-function Dashboard() {
-  return (
-    <div style={{ padding: "40px" }}>
-      <h1>Welcome to OpsDesk User Dashboard 👋</h1>
-
-      <p>Manage and track your support tickets.</p>
-
-      <div>
-        <h3>My Tickets</h3>
-        <h3>Open: 0</h3>
-        <h3>In Progress: 0</h3>
-        <h3>Resolved: 0</h3>
-      </div>
-
-      <Link to="/tickets">View My Tickets</Link>
-      <button>Create New Ticket</button>
-    </div>
-  );
-}
-
-function AdminDashboard() {
-  return (
-    <div style={{ padding: "40px" }}>
-      <h1>Welcome to OpsDesk Admin Dashboard 👋</h1>
-
-      <p>Manage support tickets and monitor users.</p>
-
-      <div>
-        <h3>Total Tickets: 0</h3>
-        <h3>Open Tickets: 0</h3>
-        <h3>In Progress: 0</h3>
-        <h3>Resolved: 0</h3>
-      </div>
-    </div>
-  );
-}
+import Dashboard from "./pages/Dashboard";
+import CreateTicket from "./pages/CreateTicket";
+import MyTickets from "./pages/MyTickets";
+import TicketDetails from "./pages/TicketDetails";
+import AdminDashboard from "./pages/AdminDashboard";
 
 function App() {
   return (
     <BrowserRouter>
       <Routes>
+        {/* PUBLIC ROUTES */}
 
         <Route
           path="/"
           element={<Navigate to="/login" replace />}
         />
 
-        <Route path="/signup" element={<Signup />} />
+        <Route
+          path="/signup"
+          element={<Signup />}
+        />
 
-        <Route path="/login" element={<Login />} />
+        <Route
+          path="/login"
+          element={<Login />}
+        />
+
+        {/* USER ROUTES */}
 
         <Route
           path="/dashboard"
@@ -82,6 +60,26 @@ function App() {
         />
 
         <Route
+          path="/tickets/create"
+          element={
+            <ProtectedRoute allowedRoles={["user"]}>
+              <CreateTicket />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/tickets/:id"
+          element={
+            <ProtectedRoute allowedRoles={["user"]}>
+              <TicketDetails />
+            </ProtectedRoute>
+          }
+        />
+
+        {/* ADMIN ROUTES */}
+
+        <Route
           path="/admin/dashboard"
           element={
             <ProtectedRoute allowedRoles={["admin"]}>
@@ -90,11 +88,12 @@ function App() {
           }
         />
 
+        {/* UNKNOWN ROUTES */}
+
         <Route
           path="*"
           element={<Navigate to="/login" replace />}
         />
-
       </Routes>
     </BrowserRouter>
   );

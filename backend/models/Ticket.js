@@ -7,49 +7,59 @@ const ticketSchema = new mongoose.Schema(
       type: String,
       required: [true, "Ticket title is required"],
       trim: true,
-      minlength: [3, "Ticket title must be at least 3 characters"],
-      maxlength: [120, "Ticket title cannot exceed 120 characters"],
+      minlength: 5,
+      maxlength: 120,
     },
 
     description: {
       type: String,
-      required: [true, "Ticket description is required"],
+      required: [true, "Description is required"],
       trim: true,
-      minlength: [10, "Ticket description must be at least 10 characters"],
-      maxlength: [2000, "Ticket description cannot exceed 2000 characters"],
+      minlength: 10,
+      maxlength: 2000,
     },
 
     category: {
       type: String,
-      required: [true, "Ticket category is required"],
-      enum: {
-        values: ["Software", "Hardware", "Network", "Access", "Others"],
-        message: "Invalid ticket category",
-      },
+      required: true,
+      enum: [
+        "Software",
+        "Hardware",
+        "Network",
+        "Access",
+        "Others",
+      ],
     },
 
     priority: {
       type: String,
-      required: [true, "Ticket priority is required"],
-      enum: {
-        values: ["Low", "Medium", "High"],
-        message: "Invalid ticket priority",
-      },
+      enum: ["Low", "Medium", "High"],
+      default: "Medium",
     },
 
     status: {
       type: String,
-      enum: {
-        values: ["Open", "In Progress", "Resolved"],
-        message: "Invalid ticket status",
-      },
+      enum: ["Open", "In Progress", "Resolved"],
       default: "Open",
     },
 
     createdBy: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "User",
-      required: [true, "Ticket creator is required"],
+      required: true,
+    },
+
+    assignedTo: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "User",
+      default: null,
+    },
+
+    resolutionNote: {
+      type: String,
+      trim: true,
+      maxlength: 1000,
+      default: "",
     },
   },
   {
@@ -57,6 +67,4 @@ const ticketSchema = new mongoose.Schema(
   }
 );
 
-const Ticket = mongoose.model("Ticket", ticketSchema);
-
-module.exports = Ticket;
+module.exports = mongoose.model("Ticket", ticketSchema);

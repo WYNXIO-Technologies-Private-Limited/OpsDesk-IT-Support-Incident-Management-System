@@ -1,35 +1,38 @@
 
 const express = require("express");
-
 const router = express.Router();
 
 const authMiddleware = require("../middleware/authMiddleware");
-
-const { authorizeRoles } = require("../middleware/authMiddleware");
+const authorizeRoles = require("../middleware/roleMiddleware");
 
 const {
   createTicket,
-  getMyTickets,
+  getTickets,
   getTicketById,
   updateTicketStatus,
 } = require("../controllers/ticketController");
 
-// GET /api/tickets/my
-router.get("/my", authMiddleware, getMyTickets);
+// All ticket routes require authentication.
+router.use(authMiddleware);
 
-// POST /api/tickets
-router.post("/", authMiddleware, createTicket);
+// USER: Create a ticket
+router.post(
+  "/",
+  authorizeRoles("user"),
+  createTicket
+);
 
-// PATCH /api/tickets/:id/status
-// Only admin can update ticket status
+// USER / ADMIN: Get tickets
+router.get("/", getTickets);
+
+// USER / ADMIN: Get a particular ticket
+router.get("/:id", getTicketById);
+
+// ADMIN: Update ticket status
 router.patch(
   "/:id/status",
-  authMiddleware,
   authorizeRoles("admin"),
   updateTicketStatus
 );
-
-// GET /api/tickets/:id
-router.get("/:id", authMiddleware, getTicketById);
 
 module.exports = router;
