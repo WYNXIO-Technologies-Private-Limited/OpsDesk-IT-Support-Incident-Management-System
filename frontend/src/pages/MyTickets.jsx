@@ -13,9 +13,7 @@ function MyTickets({ user }) {
   const [status, setStatus] = useState("");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-  const [message, setMessage] = useState(
-    location.state?.message || ""
-  );
+  const message = location.state?.message || "";
 
   useEffect(() => {
     const loadTickets = async () => {
