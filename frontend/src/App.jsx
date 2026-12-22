@@ -4,11 +4,13 @@ import {
   Routes,
   Route,
   Navigate,
+  Link,
 } from "react-router-dom";
 
 import Signup from "./components/signup/signup";
 import Login from "./components/login/login";
 import ProtectedRoute from "./components/ProtectedRoute";
+import MyTickets from "./components/tickets/MyTickets";
 
 function Dashboard() {
   return (
@@ -18,12 +20,13 @@ function Dashboard() {
       <p>Manage and track your support tickets.</p>
 
       <div>
-        <h3>My Tickets: 0</h3>
+        <h3>My Tickets</h3>
         <h3>Open: 0</h3>
         <h3>In Progress: 0</h3>
         <h3>Resolved: 0</h3>
       </div>
 
+      <Link to="/tickets">View My Tickets</Link>
       <button>Create New Ticket</button>
     </div>
   );
@@ -65,6 +68,15 @@ function App() {
           element={
             <ProtectedRoute allowedRoles={["user"]}>
               <Dashboard />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/tickets"
+          element={
+            <ProtectedRoute allowedRoles={["user"]}>
+              <MyTickets />
             </ProtectedRoute>
           }
         />

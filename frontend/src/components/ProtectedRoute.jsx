@@ -18,7 +18,7 @@ function ProtectedRoute({ children, allowedRoles }) {
         if (active) {
           setUser(response.user);
         }
-      } catch (error) {
+      } catch {
         if (active) {
           setUser(null);
         }
