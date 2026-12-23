@@ -4,14 +4,11 @@ import {
   Routes,
   Route,
   Navigate,
-  Link,
 } from "react-router-dom";
 
 import Signup from "./components/signup/signup";
 import Login from "./components/login/login";
 import ProtectedRoute from "./components/ProtectedRoute";
-import MyTickets from "./components/tickets/MyTickets";
-
 import Dashboard from "./pages/Dashboard";
 import CreateTicket from "./pages/CreateTicket";
 import MyTickets from "./pages/MyTickets";
