@@ -38,6 +38,9 @@ app.use("/api/tickets", require("./routes/ticketRoutes"));
 // SPRINT 2: DASHBOARD
 app.use("/api/dashboard", require("./routes/dashboardRoutes"));
 
+// SPRINT 3: ADMIN USER MANAGEMENT
+app.use("/api/admin", require("./routes/adminUserRoutes"));
+
 // UNKNOWN API ROUTE
 app.use((req, res) => {
   res.status(404).json({
